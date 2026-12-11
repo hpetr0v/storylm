@@ -1,0 +1,11 @@
+[datasets.tinystories]
+provider = "huggingface"
+output_dir = "data/raw/tinystories"
+
+[datasets.tinystories.source]
+repo_id = "roneneldan/TinyStories"
+revision = "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64"
+
+[datasets.tinystories.files]
+train = "TinyStoriesV2-GPT4-train.txt"
+validation = "TinyStoriesV2-GPT4-valid.txt"
