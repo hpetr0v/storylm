@@ -23,7 +23,7 @@ name = "pytorch-cu132"
 url = "https://download.pytorch.org/whl/cu132"
 
 [tool.ruff]
-line-length = 100
+line-length = 150
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

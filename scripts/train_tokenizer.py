@@ -25,12 +25,7 @@ def main() -> None:
     with (CONFIG_DIR / "datasets.toml").open("rb") as file:
         datasets = tomllib.load(file)["datasets"]
 
-    files = [
-        PROJECT_ROOT
-        / datasets[name]["output_dir"]
-        / datasets[name]["files"]["train"]
-        for name in config["datasets"]
-    ]
+    files = [PROJECT_ROOT / datasets[name]["output_dir"] / datasets[name]["files"]["train"] for name in config["datasets"]]
 
     if not files:
         raise ValueError("No training files specified")
@@ -49,9 +44,7 @@ def main() -> None:
             )
 
         case implementation:
-            raise ValueError(
-                f"Unsupported tokenizer: {implementation}"
-            )
+            raise ValueError(f"Unsupported tokenizer: {implementation}")
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     tokenizer.save(output_path)

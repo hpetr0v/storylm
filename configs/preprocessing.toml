@@ -1,0 +1,5 @@
+[preprocessing]
+dataset = "tinystories"
+output_dir = "data/processed/tinystories-bpe-4096"
+document_separator = "<|endoftext|>"
+eos_token = "<|endoftext|>"
