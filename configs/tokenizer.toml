@@ -1,0 +1,9 @@
+[tokenizer]
+implementation = "huggingface_byte_bpe"
+datasets = ["tinystories"]
+output_path = "data/tokenizers/tinystories-bpe-4096/tokenizer.json"
+
+[tokenizer.options]
+vocab_size = 4096
+min_frequency = 2
+special_tokens = ["<|endoftext|>"]
