@@ -39,12 +39,13 @@ def test_training_logs_and_saves_final_step(config: TrainingConfig, tmp_path: Pa
     dataset = TokenDataset(tmp_path / "tokens.bin", dtype="<u2")
     model = Transformer(ModelConfig(vocab_size=16, embedding_dim=8, num_layers=1, ffn_dim=16, max_seq_len=4))
     output = tmp_path / "checkpoints"
-    train(model, dataset, dataset, config, output)
+    checkpoint_path = output / "tiny.pt"
+    train(model, dataset, dataset, config, checkpoint_path)
 
     with (output / "training_log.csv").open(encoding="utf-8", newline="") as file:
         rows = list(csv.DictReader(file))
     assert [int(row["tokens_processed"]) for row in rows] == [8, 16, 24]
-    checkpoint = torch.load(output / "model.pt", map_location="cpu", weights_only=True)
+    checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
     assert checkpoint["step"] == 3
     assert checkpoint["optimizer"]["param_groups"][0]["lr"] == pytest.approx(config.min_learning_rate)
     restored = Transformer(ModelConfig(**checkpoint["config"]))

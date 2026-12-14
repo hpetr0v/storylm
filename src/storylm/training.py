@@ -146,9 +146,9 @@ def train(
     train_dataset: TokenDataset,
     validation_dataset: TokenDataset,
     config: TrainingConfig,
-    checkpoint_dir: Path,
+    checkpoint_path: Path,
 ) -> None:
-    """Train on the model's device and save checkpoints and metrics to checkpoint_dir."""
+    """Train on the model's device and log metrics beside the checkpoint."""
     device = model.token_embedding.weight.device
     train_loader = DataLoader(train_dataset, config.batch_size, model.config.max_seq_len, device, seed=config.seed)
     train_eval_loader = DataLoader(train_dataset, config.batch_size, model.config.max_seq_len, device, seed=config.seed + 1)
@@ -169,8 +169,7 @@ def train(
     model.train()
     eval_losses: list[tuple[float, float]] = []
 
-    checkpoint_path = checkpoint_dir / "model.pt"
-    log_path = checkpoint_dir / "training_log.csv"
+    log_path = checkpoint_path.with_name("training_log.csv")
     run_started_at = datetime.now(UTC).isoformat()
     start_time = monotonic()
 

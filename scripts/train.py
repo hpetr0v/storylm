@@ -35,7 +35,7 @@ def main() -> None:
     data_dir = PROJECT_ROOT / paths["data_dir"]
     train_dataset = TokenDataset(data_dir / "train.bin", dtype="<u2")
     validation_dataset = TokenDataset(data_dir / "validation.bin", dtype="<u2")
-    train(model, train_dataset, validation_dataset, config, PROJECT_ROOT / paths["checkpoint_dir"])
+    train(model, train_dataset, validation_dataset, config, PROJECT_ROOT / paths["checkpoint"])
 
 
 if __name__ == "__main__":

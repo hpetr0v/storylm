@@ -1,7 +1,7 @@
 [paths]
 tokenizer = "data/tokenizers/tinystories-bpe-4096/tokenizer.json"
 data_dir = "data/processed/tinystories-bpe-4096"
-checkpoint_dir = "data/checkpoints"
+checkpoint = "data/checkpoints/model.pt"
 
 [model]
 embedding_dim = 512
