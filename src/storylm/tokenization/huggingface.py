@@ -1,4 +1,4 @@
-from collections.abc import Sequence
+from collections.abc import Iterable, Iterator, Sequence
 from pathlib import Path
 
 from tokenizers import Tokenizer as HFTokenizer
@@ -18,6 +18,12 @@ class HuggingFaceTokenizer:
 
     def decode(self, ids: Sequence[int]) -> str:
         return self._backend.decode(list(ids), skip_special_tokens=False)
+
+    def decode_stream(self, ids: Iterable[int]) -> Iterator[str]:
+        decoder = decoders.DecodeStream(skip_special_tokens=False)
+        for token_id in ids:
+            if text := decoder.step(self._backend, token_id):
+                yield text
 
     def token_to_id(self, token: str) -> int | None:
         return self._backend.token_to_id(token)
