@@ -1,0 +1,5 @@
+[chat]
+max_new_tokens = 128
+temperature = 0.8
+top_k = 40
+history_turns = 8
